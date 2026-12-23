@@ -1,5 +1,11 @@
 # Technical validation notes
 
+## Further reading
+
+- [Formal security investigation report](Security-Investigation-Report.md)
+- [Reproduction guide](Reproduction-Guide.md)
+- [PowerShell scripts and usage](../Scripts/README.md)
+
 ## Environment
 
 An isolated Hyper-V lab with two Windows 11 Pro clients on separate private virtual switches and a Windows Server 2022 Core router using RRAS. No upstream internet connectivity, Active Directory or external targets were required.

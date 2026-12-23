@@ -6,6 +6,15 @@ A hands-on cybersecurity home lab designed to develop practical skills in networ
 
 I built this project using Microsoft Hyper-V as part of my transition from Third-Line IT Support into cybersecurity.
 
+## Project deliverables
+
+- [Security investigation report](./Docs/Security-Investigation-Report.md) — evidence register, timeline, findings, scope and closeout.
+- [Reproduction guide](./Docs/Reproduction-Guide.md) — lab build, validation and cleanup procedure.
+- [PowerShell scripts](./Scripts/README.md) — repeatable, lab-scoped investigation and validation commands.
+- [Technical validation notes](./Docs/README.md) — recorded tests and packet inventory.
+
+The scripts were prepared after the manual lab exercise and have not yet been executed on the Windows VMs. The captures and screenshots document the original observed results.
+
 ## Network Architecture
 
 ```mermaid
@@ -177,7 +186,8 @@ The controlled failed logon was identified as a local authentication failure rat
 - [Screenshots/Phase-3/](./Screenshots/Phase-3/) — Wireshark packet analysis (18 screenshots)
 - [Screenshots/Phase-4/](./Screenshots/Phase-4/) — Firewall and Windows security investigations (25 screenshots)
 - [Captures/](./Captures/) — Three original Wireshark packet captures
-- [Docs/](./Docs/) — Technical validation notes
+- [Docs/](./Docs/) — Investigation report, reproduction guide and technical validation notes
+- [Scripts/](./Scripts/) — Five PowerShell reproduction scripts and usage guidance
 
 Selected screenshots are displayed throughout this README. Each phase folder contains the full supporting evidence.
 

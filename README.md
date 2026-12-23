@@ -1,4 +1,3 @@
-
 # Windows Networking & Cybersecurity Lab
 
 ## Project Overview
@@ -31,6 +30,16 @@ flowchart LR
 - ICMP connectivity testing
 - ARP and MAC address analysis
 
+### Selected Evidence
+
+**Private Hyper-V switch configuration**
+
+![Private Hyper-V switch configuration](./01-NET-LAB-SWITCH-Created.png)
+
+**Initial local connectivity tests**
+
+![NET-CLIENT01 initial ping tests](./03-NET-CLIENT01-Ping-Tests.png)
+
 ## Phase 2 — Routing and Troubleshooting
 
 - Dual network adapter configuration
@@ -47,6 +56,18 @@ Cross-subnet ICMP connectivity initially failed because the existing inbound ICM
 
 I identified the restriction, configured scoped firewall rules and successfully restored bidirectional connectivity without disabling Windows Firewall.
 
+### Selected Evidence
+
+**RRAS and IPv4 forwarding verification**
+
+![RRAS service and IPv4 forwarding verification](./Phase2-06-RRAS-and-IP-Forwarding-Verification.png)
+
+**Successful cross-subnet traceroute**
+
+![Two-hop traceroute through the Windows Server router](./Phase2-13-Cross-Subnet-Traceroute-Verification.png)
+
+[View successful cross-subnet ping test](./Phase2-12-Cross-Subnet-Connectivity-Success.png)
+
 ## Phase 3 — Wireshark Packet Analysis
 
 - Ethernet and IPv4 header inspection
@@ -61,11 +82,23 @@ I identified the restriction, configured scoped firewall rules and successfully 
 
 | Capture | Packets | Analysis |
 |---|---:|---|
-| ARP-ICMP Analysis | 14 | ARP resolution and routed ICMP traffic |
-| TCP Handshake | 7 | Successful connection establishment and initial closure |
-| TCP Firewall Blocked | 11 | Unanswered SYN retransmissions and successful ICMP traffic |
+| [ARP-ICMP Analysis](./Phase3-ARP-ICMP-Analysis.pcapng) | 14 | ARP resolution and routed ICMP traffic |
+| [TCP Handshake](./Phase3-TCP-Handshake.pcapng) | 7 | Successful connection establishment and initial closure |
+| [TCP Firewall Blocked](./Phase3-TCP-Firewall-Blocked.pcapng) | 11 | Unanswered SYN retransmissions and successful ICMP traffic |
 
 A controlled TCP listener was created on port 8080 to demonstrate the difference between successful connectivity and firewall-filtered traffic.
+
+### Selected Evidence
+
+**ICMP echo requests and replies across the routed network**
+
+![Wireshark ICMP echo request and reply capture](./Phase3-02-ICMP-Echo-Request-and-Reply.png)
+
+**TCP SYN retransmissions during the firewall block test**
+
+![Wireshark TCP SYN retransmission analysis](./Phase3-TCP-SYN-Retransmissions.png.png)
+
+Additional packet analysis: [SYN](./Phase3-12-TCP-SYN-Flag-Analysis.png) · [SYN-ACK](./Phase3-13-TCP-SYN-ACK-Flag-Analysis.png.png)
 
 ## Phase 4 — Security Monitoring and Investigation
 
@@ -92,6 +125,12 @@ Firewall logs recorded 34 dropped packets during the selected port-testing perio
 
 An unsuccessful remote connection does not necessarily indicate a firewall block. Listening service availability and firewall logs must also be investigated.
 
+**Firewall DROP log evidence**
+
+![Windows Firewall dropped TCP traffic log](./Phase4-05-Firewall-Dropped-TCP-Traffic.png)
+
+[View the controlled remote TCP port test](./Phase4-10-Remote-TCP-Port-Scan.png)
+
 ### Authentication Investigation
 
 | Event or Field | Finding |
@@ -104,6 +143,10 @@ An unsuccessful remote connection does not necessarily indicate a firewall block
 | ::1 | IPv6 loopback address |
 
 The controlled failed logon was identified as a local authentication failure rather than a remote attack.
+
+**Event ID 4625 detection**
+
+![Windows Security Event 4625 detection](./Phase4-19-Security-Event-4625-Detection.png)
 
 ## Validation Results
 
@@ -129,9 +172,10 @@ The controlled failed logon was identified as a local authentication failure rat
 
 ## Repository Structure
 
-- `Screenshots/` — Implementation and investigation evidence
-- `Captures/` — Wireshark packet capture files
-- `Docs/` — Technical documentation
+- Phase-numbered `.png` files — implementation and investigation screenshots, grouped by filename prefix.
+- `.pcapng` files — three Wireshark captures linked in Phase 3.
+
+Selected screenshots are displayed throughout this README. The remaining evidence is available in the repository file list.
 
 ## Key Learning Outcomes
 

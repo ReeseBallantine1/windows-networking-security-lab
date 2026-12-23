@@ -34,11 +34,11 @@ flowchart LR
 
 **Private Hyper-V switch configuration**
 
-![Private Hyper-V switch configuration](./01-NET-LAB-SWITCH-Created.png)
+![Private Hyper-V switch configuration](./Screenshots/Phase-1/01-NET-LAB-SWITCH-Created.png)
 
 **Initial local connectivity tests**
 
-![NET-CLIENT01 initial ping tests](./03-NET-CLIENT01-Ping-Tests.png)
+![NET-CLIENT01 initial ping tests](./Screenshots/Phase-1/03-NET-CLIENT01-Ping-Tests.png)
 
 ## Phase 2 — Routing and Troubleshooting
 
@@ -60,13 +60,13 @@ I identified the restriction, configured scoped firewall rules and successfully 
 
 **RRAS and IPv4 forwarding verification**
 
-![RRAS service and IPv4 forwarding verification](./Phase2-06-RRAS-and-IP-Forwarding-Verification.png)
+![RRAS service and IPv4 forwarding verification](./Screenshots/Phase-2/Phase2-06-RRAS-and-IP-Forwarding-Verification.png)
 
 **Successful cross-subnet traceroute**
 
-![Two-hop traceroute through the Windows Server router](./Phase2-13-Cross-Subnet-Traceroute-Verification.png)
+![Two-hop traceroute through the Windows Server router](./Screenshots/Phase-2/Phase2-13-Cross-Subnet-Traceroute-Verification.png)
 
-[View successful cross-subnet ping test](./Phase2-12-Cross-Subnet-Connectivity-Success.png)
+[View successful cross-subnet ping test](./Screenshots/Phase-2/Phase2-12-Cross-Subnet-Connectivity-Success.png)
 
 ## Phase 3 — Wireshark Packet Analysis
 
@@ -82,9 +82,9 @@ I identified the restriction, configured scoped firewall rules and successfully 
 
 | Capture | Packets | Analysis |
 |---|---:|---|
-| [ARP-ICMP Analysis](./Phase3-ARP-ICMP-Analysis.pcapng) | 14 | ARP resolution and routed ICMP traffic |
-| [TCP Handshake](./Phase3-TCP-Handshake.pcapng) | 7 | Successful connection establishment and initial closure |
-| [TCP Firewall Blocked](./Phase3-TCP-Firewall-Blocked.pcapng) | 11 | Unanswered SYN retransmissions and successful ICMP traffic |
+| [ARP-ICMP Analysis](./Captures/Phase3-ARP-ICMP-Analysis.pcapng) | 14 | ARP resolution and routed ICMP traffic |
+| [TCP Handshake](./Captures/Phase3-TCP-Handshake.pcapng) | 7 | Successful connection establishment and initial closure |
+| [TCP Firewall Blocked](./Captures/Phase3-TCP-Firewall-Blocked.pcapng) | 11 | Unanswered SYN retransmissions and successful ICMP traffic |
 
 A controlled TCP listener was created on port 8080 to demonstrate the difference between successful connectivity and firewall-filtered traffic.
 
@@ -92,13 +92,13 @@ A controlled TCP listener was created on port 8080 to demonstrate the difference
 
 **ICMP echo requests and replies across the routed network**
 
-![Wireshark ICMP echo request and reply capture](./Phase3-02-ICMP-Echo-Request-and-Reply.png)
+![Wireshark ICMP echo request and reply capture](./Screenshots/Phase-3/Phase3-02-ICMP-Echo-Request-and-Reply.png)
 
 **TCP SYN retransmissions during the firewall block test**
 
-![Wireshark TCP SYN retransmission analysis](./Phase3-TCP-SYN-Retransmissions.png.png)
+![Wireshark TCP SYN retransmission analysis](./Screenshots/Phase-3/Phase3-TCP-SYN-Retransmissions.png.png)
 
-Additional packet analysis: [SYN](./Phase3-12-TCP-SYN-Flag-Analysis.png) · [SYN-ACK](./Phase3-13-TCP-SYN-ACK-Flag-Analysis.png.png)
+Additional packet analysis: [SYN](./Screenshots/Phase-3/Phase3-12-TCP-SYN-Flag-Analysis.png) · [SYN-ACK](./Screenshots/Phase-3/Phase3-13-TCP-SYN-ACK-Flag-Analysis.png.png)
 
 ## Phase 4 — Security Monitoring and Investigation
 
@@ -127,9 +127,9 @@ An unsuccessful remote connection does not necessarily indicate a firewall block
 
 **Firewall DROP log evidence**
 
-![Windows Firewall dropped TCP traffic log](./Phase4-05-Firewall-Dropped-TCP-Traffic.png)
+![Windows Firewall dropped TCP traffic log](./Screenshots/Phase-4/Phase4-05-Firewall-Dropped-TCP-Traffic.png)
 
-[View the controlled remote TCP port test](./Phase4-10-Remote-TCP-Port-Scan.png)
+[View the controlled remote TCP port test](./Screenshots/Phase-4/Phase4-10-Remote-TCP-Port-Scan.png)
 
 ### Authentication Investigation
 
@@ -146,7 +146,7 @@ The controlled failed logon was identified as a local authentication failure rat
 
 **Event ID 4625 detection**
 
-![Windows Security Event 4625 detection](./Phase4-19-Security-Event-4625-Detection.png)
+![Windows Security Event 4625 detection](./Screenshots/Phase-4/Phase4-19-Security-Event-4625-Detection.png)
 
 ## Validation Results
 
@@ -172,10 +172,14 @@ The controlled failed logon was identified as a local authentication failure rat
 
 ## Repository Structure
 
-- Phase-numbered `.png` files — implementation and investigation screenshots, grouped by filename prefix.
-- `.pcapng` files — three Wireshark captures linked in Phase 3.
+- [Screenshots/Phase-1/](./Screenshots/Phase-1/) — Networking fundamentals (3 screenshots)
+- [Screenshots/Phase-2/](./Screenshots/Phase-2/) — Routing and troubleshooting (17 screenshots)
+- [Screenshots/Phase-3/](./Screenshots/Phase-3/) — Wireshark packet analysis (18 screenshots)
+- [Screenshots/Phase-4/](./Screenshots/Phase-4/) — Firewall and Windows security investigations (25 screenshots)
+- [Captures/](./Captures/) — Three original Wireshark packet captures
+- [Docs/](./Docs/) — Technical validation notes
 
-Selected screenshots are displayed throughout this README. The remaining evidence is available in the repository file list.
+Selected screenshots are displayed throughout this README. Each phase folder contains the full supporting evidence.
 
 ## Key Learning Outcomes
 
